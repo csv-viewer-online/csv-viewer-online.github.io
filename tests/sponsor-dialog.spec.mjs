@@ -27,7 +27,7 @@ test('clicking it opens a dialog with the stats and the address', async ({ page 
 
   const text = await dialog(page).innerText()
   expect(text).toContain('~50,000')
-  expect(text).toContain('#2')
+  expect(text).toContain('#1')
   expect(text).toContain('$19')
   expect(text).toContain('CSV Viewer')
 
