@@ -17,6 +17,11 @@ test.describe('empty state', () => {
       page.on('pageerror', (e) => errors.push(e.message))
       page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()) })
 
+      // Cloudflare refuses the analytics beacon's report from any origin but
+      // the live site, which logs a CORS console error here. Serve it empty.
+      await page.route('https://static.cloudflareinsights.com/**', (route) =>
+        route.fulfill({ contentType: 'text/javascript', body: '' }))
+
       await page.setViewportSize(viewport)
       await page.goto('/')
 

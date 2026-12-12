@@ -147,5 +147,6 @@ name, shown on every visit and while a file is open. No tracking and no
 popups. Click **Your ad here** on the site for details, or email
 [csv.viewer.online@gmail.com](mailto:csv.viewer.online@gmail.com).
 
-Visit counts are collected with self-hosted [Umami](https://umami.is/). It
+Visit counts are collected with
+[Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/). It
 records the page visited, never your file or its contents.
