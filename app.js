@@ -327,6 +327,12 @@ async function loadFile(file, extraWarning) {
 const sponsorDialog = document.getElementById('sponsor-dialog')
 const copyEmailBtn = document.getElementById('copy-email')
 
+// Joined here and written into the dialog at load, so no served file holds
+// the address as one string for a harvester to match.
+const sponsorEmail = ['csv.viewer.online', 'gmail.com'].join('@')
+document.getElementById('sponsor-email').textContent = sponsorEmail
+document.querySelector('.dialog-mail').href = `mailto:${sponsorEmail}?subject=Advertising on CSV Viewer`
+
 document.getElementById('sponsor-cta').addEventListener('click', () => {
   sponsorDialog.showModal()
 })
@@ -342,8 +348,7 @@ sponsorDialog.addEventListener('click', (e) => {
 })
 
 copyEmailBtn.addEventListener('click', async () => {
-  const address = document.getElementById('sponsor-email').textContent.trim()
-  const copied = await copyText(address)
+  const copied = await copyText(sponsorEmail)
   copyEmailBtn.textContent = copied ? 'Copied' : 'Press ⌘C'
   setTimeout(() => { copyEmailBtn.textContent = 'Copy' }, 2000)
 })

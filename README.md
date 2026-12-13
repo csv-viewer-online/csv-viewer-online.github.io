@@ -144,8 +144,8 @@ goes straight to production.
 
 The tiles in the sidebar are paid placements at **$19/month** — a logo and
 name, shown on every visit and while a file is open. No tracking and no
-popups. Click **Your ad here** on the site for details, or email
-[csv.viewer.online@gmail.com](mailto:csv.viewer.online@gmail.com).
+popups. Click **Your ad here** on the site for details and the contact
+address.
 
 Visit counts are collected with
 [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/). It

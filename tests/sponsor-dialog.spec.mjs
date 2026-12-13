@@ -6,6 +6,9 @@ test.beforeAll(async () => { paths = await ensureFixtures() })
 
 const dialog = (page) => page.locator('#sponsor-dialog')
 
+// Joined for the same reason as in app.js: this file is served too.
+const ADDRESS = ['csv.viewer.online', 'gmail.com'].join('@')
+
 test('the CTA is a button, not a mailto link', async ({ page }) => {
   await page.goto('/')
   const cta = page.locator('#sponsor-cta')
@@ -31,9 +34,17 @@ test('clicking it opens a dialog with the stats and the address', async ({ page 
   expect(text).toContain('$19')
   expect(text).toContain('CSV Viewer')
 
-  await expect(page.locator('#sponsor-email')).toHaveText('csv.viewer.online@gmail.com')
+  await expect(page.locator('#sponsor-email')).toHaveText(ADDRESS)
   // A mailto is still offered inside the dialog, as a secondary route
-  await expect(page.locator('.dialog-mail')).toHaveAttribute('href', /^mailto:csv\.viewer\.online@gmail\.com\?/)
+  expect(await page.locator('.dialog-mail').getAttribute('href')).toContain(`mailto:${ADDRESS}?`)
+})
+
+test('no served source holds the address as plain text', async ({ request }) => {
+  for (const path of ['/', '/app.js', '/README.md', '/tests/sponsor-dialog.spec.mjs']) {
+    const res = await request.get(path)
+    expect(res.ok(), path).toBe(true)
+    expect(await res.text(), path).not.toContain(ADDRESS)
+  }
 })
 
 test('it is a modal, so the page behind is inert', async ({ page }) => {
@@ -90,7 +101,7 @@ test.describe('copying the address', () => {
 
     await expect(page.locator('#copy-email')).toHaveText('Copied')
     expect(await page.evaluate(() => navigator.clipboard.readText()))
-      .toBe('csv.viewer.online@gmail.com')
+      .toBe(ADDRESS)
 
     // and it goes back to its resting label
     await expect(page.locator('#copy-email')).toHaveText('Copy', { timeout: 4000 })
